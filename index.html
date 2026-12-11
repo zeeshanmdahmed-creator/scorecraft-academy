@@ -59,10 +59,12 @@ h1 .u{background:linear-gradient(transparent 72%,rgba(25,194,166,.55) 72%)}
 .micro{font-size:.85rem;color:#93a3c2}
 .hero-grid{display:grid;gap:2.2rem;padding-bottom:56px}
 @media(min-width:960px){.hero-grid{grid-template-columns:1.25fr .75fr;align-items:center}}
-.scorecard{background:linear-gradient(160deg,rgba(255,255,255,.13),rgba(255,255,255,.05));border:1px solid rgba(255,255,255,.2);border-radius:26px;padding:1.6rem;backdrop-filter:blur(8px);box-shadow:0 30px 70px rgba(0,0,0,.35);transform:rotate(1.2deg)}
+.scorecard{background:linear-gradient(160deg,rgba(255,255,255,.13),rgba(255,255,255,.05));border:1px solid rgba(255,255,255,.2);border-radius:26px;padding:1.6rem;backdrop-filter:blur(8px);box-shadow:0 30px 70px rgba(0,0,0,.35)}
 .scorecard .tag{font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold2);font-weight:800}
-.big{font-family:Fraunces,serif;font-size:5.2rem;font-weight:900;line-height:1;margin:.4rem 0 0}
-.big span{font-size:1.4rem;color:#93a3c2}
+.big{display:flex;align-items:baseline;gap:.55rem;font-family:Fraunces,serif;font-weight:900;line-height:1;margin:.9rem 0 .55rem}
+.big .num{font-size:clamp(4.2rem,12vw,5.6rem);line-height:.95;color:#fff;letter-spacing:-.02em}
+.big .of{font-size:1.7rem;line-height:1;color:#aebdd8;font-weight:700}
+.scorecard .score-title{font-weight:800;color:#fff;font-size:1.05rem;line-height:1.35;margin:0}
 .bars{margin-top:1.1rem;display:grid;gap:.7rem}
 .bar{font-size:.82rem;font-weight:700;color:#cfd8ec}
 .bar div{display:flex;justify-content:space-between}
@@ -302,8 +304,8 @@ footer ul{list-style:none;padding:0;display:grid;gap:.4rem;margin-top:.6rem}
 </div>
 <aside class="scorecard" aria-label="Coach's own PTE score">
 <span class="tag">★ Your coach's own scorecard</span>
-<div class="big"><span data-count="89">0</span><span> / 90</span></div>
-<p style="font-weight:800">PTE Academic — Overall 89/90</p>
+<div class="big"><span class="num" data-count="89">89</span><span class="of">/ 90</span></div>
+<p class="score-title">PTE Academic — Overall 89/90</p>
 <div class="bars"><div class="bar"><div><span>Overall score</span><span>89 / 90</span></div><div class="track" style="height:12px"><div class="fill" data-w="99"></div></div></div>
 <p style="margin:.6rem 0 0;color:#cfd8ec;font-size:.85rem;font-weight:700">One mark from a perfect score.</p></div>
 <small>Zeeshan Ahmed · MSc Project Management, University of Roehampton, London. Learn the exact techniques behind this score.</small>
