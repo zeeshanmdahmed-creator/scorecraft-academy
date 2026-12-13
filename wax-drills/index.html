@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wax On Wax Off Drills — ScoreCraft Academy</title>
+<style>
+:root{
+  --navy:#0a1931; --navy2:#12294d; --navy3:#1b3a68;
+  --gold:#c9a227; --gold2:#e3c565; --goldsoft:#f6ecd2;
+  --cream:#f7f3ea; --card:#ffffff; --ink:#1c2433; --muted:#5b6577;
+  --line:#e2dccb; --green:#1e7d46; --greenbg:#e2f2e7; --red:#b3261e;
+  --radius:14px; --shadow:0 2px 10px rgba(10,25,49,.10);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  background:var(--cream);color:var(--ink);line-height:1.5}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;margin:0}
+button{font:inherit;cursor:pointer}
+.wrap{max-width:1020px;margin:0 auto;padding:0 16px 64px}
+
+/* Header */
+header{background:linear-gradient(160deg,var(--navy) 0%,var(--navy2) 70%,var(--navy3) 100%);
+  color:#fff;padding:28px 16px 22px;border-bottom:4px solid var(--gold)}
+.head-in{max-width:1020px;margin:0 auto}
+.brand{letter-spacing:.22em;font-size:12px;font-weight:700;color:var(--gold2);text-transform:uppercase}
+header h1{font-size:clamp(28px,6vw,44px);line-height:1.12;margin:8px 0 6px}
+header h1 .gold{color:var(--gold2)}
+.tagline{color:#d7deeb;font-size:clamp(14px,2.6vw,17px);max-width:640px;margin:0}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.pill{border:1px solid rgba(227,197,101,.55);color:var(--gold2);border-radius:999px;
+  padding:4px 12px;font-size:13px;font-weight:600}
+
+/* Controls */
+.controls{position:sticky;top:0;z-index:20;background:rgba(247,243,234,.96);
+  backdrop-filter:blur(4px);border-bottom:1px solid var(--line);padding:10px 0}
+.controls-in{max-width:1020px;margin:0 auto;padding:0 16px;display:flex;flex-wrap:wrap;
+  gap:10px 18px;align-items:center;justify-content:space-between}
+.seg{display:inline-flex;background:#e9e2cf;border-radius:999px;padding:3px;gap:2px}
+.seg button{border:0;background:transparent;padding:7px 16px;border-radius:999px;
+  font-weight:700;color:var(--navy);font-size:14px}
+.seg button[aria-pressed="true"]{background:var(--navy);color:var(--gold2)}
+.seg.teacher button[aria-pressed="true"]{background:var(--gold);color:var(--navy)}
+.ctl-label{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-right:6px}
+nav.anchors{display:flex;gap:4px;flex-wrap:wrap}
+nav.anchors a{color:var(--navy);text-decoration:none;font-weight:600;font-size:14px;padding:6px 10px;border-radius:8px}
+nav.anchors a:hover{background:var(--goldsoft)}
+
+/* Progress */
+.progress-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  box-shadow:var(--shadow);padding:16px 18px;margin-top:20px}
+.progress-top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.progress-top strong{font-size:17px;color:var(--navy)}
+.bar{height:14px;background:#ece5d2;border-radius:999px;overflow:hidden;margin-top:10px}
+.bar>div{height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--gold2));
+  border-radius:999px;transition:width .4s ease}
+.progress-sub{color:var(--muted);font-size:13px;margin-top:8px}
+.linkbtn{background:none;border:0;color:var(--muted);text-decoration:underline;font-size:13px;padding:0}
+.linkbtn:hover{color:var(--red)}
+
+section{margin-top:34px}
+section>h2{font-size:clamp(22px,4.5vw,30px);color:var(--navy)}
+section>h2 .gold{color:var(--gold)}
+.sec-sub{color:var(--muted);margin:6px 0 16px;max-width:720px}
+
+/* Day grid */
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;color:var(--muted);margin-bottom:12px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.sw{width:16px;height:16px;border-radius:5px;display:inline-block;border:1px solid var(--line);background:#fff}
+.sw.gold{background:var(--goldsoft);border-color:var(--gold)}
+.sw.green{background:var(--green);border-color:var(--green)}
+.grid{display:grid;grid-template-columns:repeat(7,1fr);gap:8px}
+.day{position:relative;border:1.5px solid var(--line);background:#fff;border-radius:12px;
+  padding:10px 4px 8px;text-align:center;color:var(--navy);min-height:64px}
+.day .dow{display:block;font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.day .num{display:block;font-size:20px;font-weight:800;line-height:1.2}
+.day .kind{display:block;font-size:10px;font-weight:700;color:var(--muted)}
+.day.reveal{background:var(--goldsoft);border-color:var(--gold)}
+.day.reveal .kind{color:#8a6d14}
+.day.done{background:var(--green);border-color:var(--green);color:#fff}
+.day.done .dow,.day.done .kind{color:#cdeeda}
+.day.done::after{content:"✓";position:absolute;top:3px;right:7px;font-size:13px;font-weight:800}
+.day.selected{outline:3px solid var(--navy);outline-offset:1px}
+.day:active{transform:scale(.97)}
+
+/* Plan cards */
+.plan-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.plan-head h3{font-size:22px;color:var(--navy)}
+.plan-total{font-weight:700;color:#8a6d14;background:var(--goldsoft);border:1px solid var(--gold);
+  border-radius:999px;padding:3px 12px;font-size:13px;white-space:nowrap}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  box-shadow:var(--shadow);padding:18px;margin-bottom:14px}
+.card.reveal-card{border:2px solid var(--gold);background:linear-gradient(180deg,#fdf8ea,#fff)}
+.block-top{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;flex-wrap:wrap}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px}
+.chip{font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;
+  border-radius:999px;padding:3px 10px;background:var(--navy);color:var(--gold2)}
+.chip.light{background:var(--goldsoft);color:#8a6d14;border:1px solid var(--gold)}
+.chip.grey{background:#eef0f4;color:var(--muted)}
+.card h3.drill{font-size:21px;color:var(--navy)}
+.steps{margin:10px 0 0}
+.teacher-box{margin-top:14px;background:#fbf6e6;border:1px dashed var(--gold);border-radius:10px;padding:12px 14px}
+.teacher-box h4{margin:0 0 8px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#8a6d14}
+.teacher-box p{margin:6px 0;font-size:14px}
+.teacher-box b{color:var(--navy)}
+.locked{margin-top:14px;color:var(--muted);font-size:14px;font-style:italic}
+
+/* Timer */
+.timer{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:16px;
+  padding-top:14px;border-top:1px solid var(--line)}
+.clock{font-variant-numeric:tabular-nums;font-size:30px;font-weight:800;color:var(--navy);
+  min-width:96px;text-align:center;background:#f2ecdb;border-radius:10px;padding:2px 8px}
+.clock.running{color:var(--green)}
+.clock.finished{background:var(--green);color:#fff}
+.btn{border:0;border-radius:999px;padding:9px 18px;font-weight:700;font-size:14px;
+  background:var(--navy);color:var(--gold2)}
+.btn:hover{background:var(--navy3)}
+.btn.gold{background:var(--gold);color:var(--navy)}
+.btn.gold:hover{background:var(--gold2)}
+.btn.ghost{background:#fff;color:var(--navy);border:1.5px solid var(--navy)}
+.btn:disabled{opacity:.45;cursor:default}
+.done-toggle{margin-left:auto;display:inline-flex;align-items:center;gap:8px;font-weight:700;
+  color:var(--navy);cursor:pointer;user-select:none}
+.done-toggle input{width:20px;height:20px;accent-color:var(--green);cursor:pointer}
+
+/* Notes + complete */
+textarea{width:100%;border:1.5px solid var(--line);border-radius:10px;padding:12px;
+  font:inherit;resize:vertical;background:#fffdf7}
+textarea:focus{outline:2px solid var(--gold);border-color:var(--gold)}
+label.field{display:block;font-weight:700;color:var(--navy);margin:4px 0 8px}
+.complete-row{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:14px}
+.btn.big{padding:13px 26px;font-size:16px}
+.btn.complete{background:var(--green);color:#fff}
+.saved{color:var(--muted);font-size:13px}
+
+/* Filters + drill browser */
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.fchip{border:1.5px solid var(--navy);background:#fff;color:var(--navy);border-radius:999px;
+  padding:6px 15px;font-weight:700;font-size:14px}
+.fchip[aria-pressed="true"]{background:var(--navy);color:var(--gold2)}
+.group-title{font-size:18px;color:var(--navy);margin:22px 0 10px;
+  border-bottom:2px solid var(--gold);padding-bottom:4px}
+details.drill{background:#fff;border:1px solid var(--line);border-radius:12px;
+  margin-bottom:10px;box-shadow:var(--shadow)}
+details.drill summary{cursor:pointer;padding:14px 16px;font-weight:700;color:var(--navy);
+  display:flex;justify-content:space-between;gap:10px;align-items:center;list-style:none}
+details.drill summary::-webkit-details-marker{display:none}
+details.drill summary .meta{font-size:12px;color:var(--muted);font-weight:600;white-space:nowrap}
+details.drill .body{padding:0 16px 16px}
+details.drill .body p{margin:8px 0}
+
+/* Audio lab */
+.clip-title{font-size:22px;color:var(--navy)}
+audio{width:100%;margin:14px 0 4px}
+.answer{margin-top:14px;background:var(--greenbg);border:1px solid #b9dcc4;border-radius:10px;
+  padding:12px 16px;white-space:pre-line}
+.answer h4{margin:0 0 6px;color:var(--green);font-size:12px;letter-spacing:.14em;text-transform:uppercase}
+.source-note{color:var(--muted);font-size:13px;margin-top:14px;border-top:1px solid var(--line);padding-top:10px}
+.lab-row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:14px}
+.clip-count{color:var(--muted);font-size:14px;font-weight:600}
+
+/* Teacher notes */
+.notes-card{background:var(--navy);color:#e8edf6;border-radius:var(--radius);padding:22px;
+  border:2px solid var(--gold)}
+.notes-card h3{color:var(--gold2);font-size:22px;margin-bottom:10px}
+.notes-card h4{color:var(--gold2);margin:18px 0 6px;font-size:15px}
+.notes-card p,.notes-card li{font-size:15px}
+.notes-card a{color:var(--gold2);word-break:break-all}
+.notes-card ul{padding-left:20px;margin:6px 0}
+footer{margin-top:44px;text-align:center;color:var(--muted);font-size:13px}
+footer .brand{color:var(--gold)}
+
+@media (max-width:640px){
+  .grid{grid-template-columns:repeat(5,1fr)}
+  .day{min-height:58px}
+  .day .num{font-size:17px}
+  .controls-in{justify-content:center}
+  .clock{font-size:25px;min-width:84px}
+  .done-toggle{margin-left:0}
+  .card{padding:15px}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="head-in">
+    <div class="brand">ScoreCraft Academy</div>
+    <h1>Wax On, <span class="gold">Wax Off</span> Drills</h1>
+    <p class="tagline">30 days. 30 minutes a day. Small drills that look pointless — until the mock test, when the move suddenly works.</p>
+    <div class="pills">
+      <span class="pill">30 days</span>
+      <span class="pill">30 min / day</span>
+      <span class="pill">IELTS · PTE · Duolingo</span>
+      <span class="pill">Sunday = mock + reveal</span>
+    </div>
+  </div>
+</header>
+
+<div class="controls">
+  <div class="controls-in">
+    <div><span class="ctl-label">Test</span>
+      <span class="seg" id="testSeg" role="group" aria-label="Choose your test">
+        <button type="button" data-test="IELTS">IELTS</button>
+        <button type="button" data-test="PTE">PTE</button>
+        <button type="button" data-test="Duolingo">Duolingo</button>
+      </span>
+    </div>
+    <div><span class="ctl-label">Mode</span>
+      <span class="seg teacher" id="modeSeg" role="group" aria-label="Student or teacher mode">
+        <button type="button" data-mode="student">Student</button>
+        <button type="button" data-mode="teacher">Teacher</button>
+      </span>
+    </div>
+    <nav class="anchors">
+      <a href="#days">30 Days</a><a href="#plan">Day Plan</a>
+      <a href="#drills">All 36 Drills</a><a href="#audio">Audio Lab</a>
+    </nav>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="progress-card">
+    <div class="progress-top">
+      <strong id="progressTitle">Your progress</strong>
+      <span id="progressCount"></span>
+    </div>
+    <div class="bar" role="progressbar" aria-label="Days completed" aria-valuemin="0" aria-valuemax="30" id="progressBarWrap">
+      <div id="progressBar"></div>
+    </div>
+    <div class="progress-sub">
+      <span id="progressMsg"></span>
+      <button type="button" class="linkbtn" id="resetBtn">Reset progress for this test</button>
+    </div>
+  </div>
+
+  <section id="days">
+    <h2>Your <span class="gold">30 days</span></h2>
+    <p class="sec-sub">Every normal day: <b>Listening 10 + Speaking 10</b>, then <b>Reading 10</b> (Mon/Wed/Fri) or <b>Writing 10</b> (Tue/Thu/Sat). Drills rotate so you never repeat the same one two days running. Tap a day to see its plan.</p>
+    <div class="legend">
+      <span><i class="sw"></i> Drill day</span>
+      <span><i class="sw gold"></i> Sunday / Day 30 — mock + reveal</span>
+      <span><i class="sw green"></i> Completed</span>
+    </div>
+    <div class="grid" id="dayGrid"></div>
+  </section>
+
+  <section id="plan">
+    <h2>Day <span class="gold">plan</span></h2>
+    <p class="sec-sub" id="planSub"></p>
+    <div id="planCards"></div>
+    <div class="card">
+      <label class="field" for="dayNotes">My notes for this day</label>
+      <textarea id="dayNotes" rows="4" placeholder="Scores, numbers caught, words you missed, how it felt…"></textarea>
+      <div class="complete-row">
+        <button type="button" class="btn big" id="completeBtn">Mark day complete</button>
+        <span class="saved" id="savedMsg">Notes and progress save automatically on this device.</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="drills">
+    <h2>All <span class="gold">36 drills</span></h2>
+    <p class="sec-sub">The full drill library — 12 per test, 3 per module. Tap a drill to open it.<span id="drillsTeacherHint"></span></p>
+    <div class="filters" id="moduleFilters" role="group" aria-label="Filter by module"></div>
+    <div class="filters" id="testFilters" role="group" aria-label="Filter by test"></div>
+    <div id="drillList"></div>
+  </section>
+
+  <section id="audio">
+    <h2>Audio <span class="gold">Lab</span></h2>
+    <p class="sec-sub">Real listening reps for your test. Press play, write what you catch, then check your answers. Hit <b>New clip</b> for the next one — accents rotate on purpose.</p>
+    <div class="card">
+      <div class="chips"><span class="chip" id="clipTest"></span><span class="chip light" id="clipAccent"></span></div>
+      <h3 class="clip-title" id="clipTitle"></h3>
+      <p class="steps" id="clipTask"></p>
+      <audio id="clipPlayer" controls preload="none"></audio>
+      <label class="field" for="clipWrite">Write what you catch</label>
+      <textarea id="clipWrite" rows="5" placeholder="Numbers, keywords, sentences — whatever the drill asks for…"></textarea>
+      <div class="lab-row">
+        <button type="button" class="btn gold" id="newClipBtn">New clip →</button>
+        <button type="button" class="btn ghost" id="checkBtn" aria-expanded="false">Check answers</button>
+        <span class="clip-count" id="clipCount"></span>
+      </div>
+      <div class="answer" id="clipAnswer" hidden><h4>Answer key</h4><span id="clipAnswerText"></span></div>
+      <p class="source-note"><b>Audio source:</b> original ScoreCraft scripts, recorded with an AI voice engine in exam accents (British, Australian, New Zealand, American, Canadian). These are practice recordings made for ScoreCraft Academy — not official IELTS, PTE or Duolingo recordings, and not taken from any past paper.</p>
+    </div>
+  </section>
+
+  <section id="teacherNotes" hidden>
+    <h2>Teacher <span class="gold">notes</span></h2>
+    <p class="sec-sub">Visible only in Teacher mode. Switch back to Student before handing the device over.</p>
+    <div class="notes-card">
+      <h3>How to run Wax On, Wax Off</h3>
+      <p>Drill first, explanation later. In Week 1 never reveal the hidden skill — if a student asks “why?”, smile: “Trust the training. Sunday I show you.” Reveal after the Sunday mock, at the exact moment the drill saved marks. That reveal creates trust in next week's “pointless” drills.</p>
+      <h4>The four stages</h4>
+      <ul>
+        <li><b>Week 1</b> — unconscious incompetence → conscious incompetence: easy, pointless-feeling drills; track numbers only.</li>
+        <li><b>Week 2</b> — conscious incompetence → conscious competence: show the tracking graph, name the hidden skill after the mock.</li>
+        <li><b>Week 3</b> — conscious competence: harder, faster, timed versions (see each drill's progression).</li>
+        <li><b>Week 4</b> — unconscious competence: exam conditions; celebrate the payoff.</li>
+      </ul>
+      <h4>Sunday reveal script</h4>
+      <p>“Remember catching only numbers? That was Part 1. Remember talking about a pen? That was Part 2 fluency. The master was training you.” Then show the tracking graph and the mock marks saved.</p>
+      <h4>Tracking</h4>
+      <p>One line per drill: date · drill · time · score/metric · one-line teacher note. Graph only four metrics weekly: listening accuracy %, speaking seconds without pause, reading pairs found, writing errors. Show the graph every Sunday. Praise metric improvement, not talent. Wrong guesses are allowed — prediction drills need safety. Stop while the student is still fresh.</p>
+      <h4>Listening accents — why the Audio Lab rotates</h4>
+      <p>IELTS Listening uses a range of native-speaker accents. IDP's listening pocket guide states the recording may feature <b>British, Australian, New Zealand, American and Canadian</b> accents, and that the recording is <b>heard once only</b> — so train one-play listening and never let a student depend on a single voice. IDP India and Cambridge's IELTS General Training FAQs confirm the same test format. <b>No official proportions are published</b>, so do not promise students any exact percentage per accent. In practice British voices are the most common in IELTS materials, so this app's rotation is <b>British-dominant — roughly half the IELTS clips are British</b> (4 of 9 in the Audio Lab), with Australian, New Zealand, American and Canadian mixed through the rest. PTE and Duolingo clips likewise rotate American, British and Australian voices.</p>
+      <h4>Sources</h4>
+      <ul>
+        <li>IDP IELTS Listening pocket guide: <a href="https://ielts.idp.com/prepare/article-ielts-listening-pocket-guide" target="_blank" rel="noopener">https://ielts.idp.com/prepare/article-ielts-listening-pocket-guide</a></li>
+        <li>IDP India — IELTS Listening test: <a href="https://ieltsidpindia.com/prepare/ielts-listening-test" target="_blank" rel="noopener">https://ieltsidpindia.com/prepare/ielts-listening-test</a></li>
+        <li>Cambridge English — IELTS General Training FAQs (PDF): <a href="https://www.cambridgeenglish.org/images/269899-ielts-general-training-faqs.pdf" target="_blank" rel="noopener">https://www.cambridgeenglish.org/images/269899-ielts-general-training-faqs.pdf</a></li>
+      </ul>
+      <h4>Audio</h4>
+      <p>All Audio Lab clips are original ScoreCraft scripts voiced by an AI voice engine in exam accents — not official recordings. Use them for drill reps; use official practice tests for Sunday mocks.</p>
+    </div>
+  </section>
+
+  <footer>
+    <div class="brand">ScoreCraft Academy</div>
+    <p>Wax on. Wax off. Trust the training — Sunday shows you why.</p>
+  </footer>
+</div>
+
+<script>
+"use strict";
+const DRILLS = [{"test": "IELTS", "module": "Listening", "name": "The Number Catcher", "mins": 8, "steps": "Play any 60–90 sec clip. Student writes ONLY numbers, dates, prices, times, spellings. Replay. Check. Repeat with new clip.", "hidden": "Numbers are where IELTS hides easy marks; ear learns to wake up for detail inside fast speech.", "payoff": "Part 1 form-filling: answers stop slipping past. Student hears 'fifteen / fifty' correctly under pressure.", "progression": "Wk1 slow clear clips → Wk2 phone numbers + postcodes → Wk3 mixed accents → Wk4 one play only, exam speed.", "script": "Say: 'Just catch numbers. Nothing else matters today.' Don't reveal: this is Part 1 mark protection.", "track": "Numbers caught / total. Target 90% by Wk4."}, {"test": "IELTS", "module": "Listening", "name": "Shadow the Signpost", "mins": 10, "steps": "Play lecture clip. Pause at however / firstly / in contrast / for example. Student says aloud what will come next, then play to check.", "hidden": "Signpost words are the map of a lecture. Predicting = listening ahead, not chasing behind.", "payoff": "Part 4 lecture: student knows answer is coming before it arrives; no panic when lost.", "progression": "Wk1 pause every signpost → Wk2 predict in head → Wk3 no pause, tick signposts → Wk4 full Part 4.", "script": "Say: 'Guess the next idea. Wrong guesses are fine.' Don't reveal: this is lecture navigation.", "track": "Predictions right / total; signposts ticked."}, {"test": "IELTS", "module": "Listening", "name": "The One-Word Net", "mins": 12, "steps": "Listen once, write max 10 single words only (no sentences). Listen again, add 5 words. Retell the whole clip from those words.", "hidden": "Forces brain to grab meaning-carrying words instead of translating every word.", "payoff": "All parts: student keeps following even after missing a sentence — nothing is fully missed.", "progression": "Wk1 2-min clip → Wk2 4-min → Wk3 academic topic → Wk4 retell in 60 seconds.", "script": "Say: 'Ten words only. Trust your ear.' Don't reveal: this is anti-panic training.", "track": "Retell points remembered / key points."}, {"test": "IELTS", "module": "Reading", "name": "Connector Hunt", "mins": 8, "steps": "Take one paragraph. Circle only linking words: however, although, therefore, despite, whereas. Draw arrow: same direction or opposite?", "hidden": "Connectors tell you writer's opinion without reading everything.", "payoff": "True/False/Not Given + matching headings: traps live around however/although.", "progression": "Wk1 circle → Wk2 arrow direction → Wk3 predict next sentence → Wk4 timed passage.", "script": "Say: 'Ignore meaning. Hunt small words.' Don't reveal: small words carry the answers.", "track": "Connectors found; direction correct %."}, {"test": "IELTS", "module": "Reading", "name": "Paraphrase Pairs", "mins": 10, "steps": "Teacher gives question phrase. Student finds same meaning in passage, underlines both, writes the changed words side by side. 5 pairs.", "hidden": "IELTS never repeats question words. Answer = same meaning, different words.", "payoff": "Every question type: student scans for meaning, not matching words — speed doubles.", "progression": "Wk1 easy synonyms → Wk2 grammar changes → Wk3 opposite/negative paraphrase → Wk4 timed.", "script": "Say: 'Find its twin. Words will differ.' Don't reveal: this is the whole IELTS reading secret.", "track": "Pairs found in 10 min; accuracy."}, {"test": "IELTS", "module": "Reading", "name": "60-Second Map", "mins": 7, "steps": "60 seconds only: read title, headings, first line of each paragraph. Close passage. Say what each paragraph is about in 3 words.", "hidden": "Builds passage map before questions, so locating answers is fast.", "payoff": "Matching headings/information: student goes straight to right paragraph.", "progression": "Wk1 untimed map → Wk2 60 sec → Wk3 45 sec → Wk4 map + answer 5 questions.", "script": "Say: 'No reading properly today. Just map it.' Don't reveal: mapping saves 10 exam minutes.", "track": "Paragraph labels correct / total."}, {"test": "IELTS", "module": "Speaking", "name": "30-Second Object", "mins": 6, "steps": "Pick any object nearby. Speak 30 sec: what, where from, use, memory. No stopping. New object daily.", "hidden": "Fluency = keep going with simple ideas. Also daily-life speaking confidence.", "payoff": "Part 1 + Part 2: no blank mind; student can talk about anything.", "progression": "Wk1 30 sec familiar → Wk2 60 sec → Wk3 2 min Part 2 style → Wk4 random hard objects.", "script": "Say: 'Talk about your pen. Seriously.' Don't reveal: this kills Part 2 fear.", "track": "Seconds spoken without long pause; fillers count."}, {"test": "IELTS", "module": "Speaking", "name": "Yesterday Retell", "mins": 8, "steps": "Tell yesterday in past tense, 1 minute. Teacher notes only verb errors. Retell same story fixing verbs.", "hidden": "Past tense accuracy + story order (first, then, after that, finally).", "payoff": "Part 2 storytelling + daily life: clear, correct narration.", "progression": "Wk1 yesterday → Wk2 childhood memory → Wk3 future plans (will/going to) → Wk4 mix tenses.", "script": "Say: 'Tell me yesterday. Simple.' Don't reveal: tense control is band score.", "track": "Verb errors per minute, falling weekly."}, {"test": "IELTS", "module": "Speaking", "name": "Opinion Ladder", "mins": 10, "steps": "One question. Answer in 4 steps: opinion → reason → example → opposite view. 20 sec per step. New question daily.", "hidden": "Part 3 needs developed ideas, not one-line answers.", "payoff": "Part 3 discussion: structured, mature answers examiners reward.", "progression": "Wk1 with ladder card → Wk2 no card → Wk3 harder topics → Wk4 follow-up questions.", "script": "Say: 'Four steps. Climb slowly.' Don't reveal: this is Part 3 structure.", "track": "Steps completed; speaking time."}, {"test": "IELTS", "module": "Writing", "name": "Sentence Stretching", "mins": 10, "steps": "Take 'People use cars.' Stretch daily: add reason, contrast, example, result — one clause at a time. 5 sentences.", "hidden": "Complex sentences built safely, step by step, without grammar collapse.", "payoff": "Task 2 range: variety of sentence types = higher band.", "progression": "Wk1 because/although → Wk2 relative clauses → Wk3 conditionals → Wk4 mix in paragraph.", "script": "Say: 'Make this small sentence longer.' Don't reveal: this is Band 7 grammar.", "track": "Clauses per sentence; errors."}, {"test": "IELTS", "module": "Writing", "name": "Plan, Don't Write", "mins": 8, "steps": "Essay question. 8 minutes: position, 2 main ideas, example for each, conclusion line. NO essay. Daily new question.", "hidden": "Planning is half the marks. Ideas first, English second.", "payoff": "Task 2: no mid-essay panic, clear paragraphs, finishes on time.", "progression": "Wk1 plan only → Wk2 plan + intro → Wk3 plan in 5 min → Wk4 full essay from plan.", "script": "Say: 'Writing banned today. Only plan.' Don't reveal: plans win essays.", "track": "Plan complete in time Y/N; idea quality 1–5."}, {"test": "IELTS", "module": "Writing", "name": "Chart Verb Bank", "mins": 8, "steps": "Copy and say aloud 10 trend phrases daily: rose sharply, remained stable, peaked at, accounted for. Make one sentence each.", "hidden": "Task 1 needs exact academic verbs; memorised chunks free the brain.", "payoff": "Task 1: fast, accurate description without searching for words.", "progression": "Wk1 increase/decrease → Wk2 comparisons → Wk3 proportions → Wk4 full Task 1 timed.", "script": "Say: 'Copy these phrases. Like handwriting practice.' Don't reveal: chunks = speed.", "track": "Phrases recalled next day /10."}, {"test": "PTE", "module": "Listening", "name": "Chunk Echo (WFD)", "mins": 10, "steps": "Hear sentence. Repeat aloud in 3 chunks before writing. Then write. Check word by word. 8 sentences.", "hidden": "Write From Dictation is highest-value PTE task; chunking holds words in memory.", "payoff": "WFD: student catches every word, including small words the/a/of.", "progression": "Wk1 short sentences → Wk2 longer → Wk3 faster/noise → Wk4 exam set.", "script": "Say: 'Echo it like a parrot first.' Don't reveal: echo = memory lock.", "track": "Exact words correct / total."}, {"test": "PTE", "module": "Listening", "name": "Keyword Net (SST)", "mins": 10, "steps": "Listen 60 sec. Write only 8 keywords. Build 3 sentences from keywords only. Compare with transcript.", "hidden": "Summarize Spoken Text needs main points, not every word.", "payoff": "SST: calm structure even when details missed.", "progression": "Wk1 keywords only → Wk2 3 sentences → Wk3 50–70 words → Wk4 timed 10 min.", "script": "Say: 'Eight words. That's all you get.' Don't reveal: keywords carry the summary.", "track": "Main points captured /5."}, {"test": "PTE", "module": "Listening", "name": "Last-Word Catch", "mins": 7, "steps": "Play clip, pause before final word of sentences. Student shouts the missing word. Also practise Highlight Incorrect Words spotting.", "hidden": "Ear stays alert to sentence endings where PTE hides changes.", "payoff": "Highlight Incorrect Words + Fill Blanks: nothing at sentence end is missed.", "progression": "Wk1 easy endings → Wk2 grammar endings → Wk3 fast speech → Wk4 full task.", "script": "Say: 'Catch the last word. Game only.' Don't reveal: endings are exam traps.", "track": "Last words correct %."}, {"test": "PTE", "module": "Reading", "name": "Collocation Pairs", "mins": 8, "steps": "Learn 10 word pairs daily aloud: make a decision, heavy rain, highly likely. Cover one word, recall partner.", "hidden": "Reading FIB answers are collocations, not single-word meaning.", "payoff": "FIB dropdown + drag-drop: right answer feels 'sounds right'.", "progression": "Wk1 common pairs → Wk2 academic → Wk3 verb+preposition → Wk4 timed FIB.", "script": "Say: 'Words travel in pairs. Learn pairs.' Don't reveal: pairs are answer keys.", "track": "Pairs recalled /10 next day."}, {"test": "PTE", "module": "Reading", "name": "Glue-Word Reorder", "mins": 10, "steps": "Reorder paragraphs: first underline only pronouns + linkers (this, however, therefore, it). Then order. No full reading first.", "hidden": "Reorder logic lives in glue words pointing backwards/forwards.", "payoff": "Re-order Paragraphs: fast, logical, no guessing.", "progression": "Wk1 underline only → Wk2 order 4 → Wk3 order 5 timed → Wk4 exam sets.", "script": "Say: 'Read small words only.' Don't reveal: small words show order.", "track": "Correct positions / total."}, {"test": "PTE", "module": "Reading", "name": "Cover the Options", "mins": 8, "steps": "FIB sentence: cover options. Say your own word for blank first. Then uncover and choose closest.", "hidden": "Predicting meaning stops option traps pulling student wrong.", "payoff": "All FIB: student chooses by meaning, not by familiar-looking trap.", "progression": "Wk1 predict aloud → Wk2 predict + grammar check → Wk3 timed → Wk4 mixed.", "script": "Say: 'Options are banned. Guess first.' Don't reveal: prediction beats traps.", "track": "Prediction matched answer %."}, {"test": "PTE", "module": "Speaking", "name": "Chunk Breathing (RA)", "mins": 8, "steps": "Read Aloud text: mark / between meaning chunks. Read chunk by chunk, breathe only at marks. Record. 4 texts.", "hidden": "PTE fluency scoring punishes pausing mid-phrase; chunking fixes rhythm.", "payoff": "Read Aloud: smooth, natural, high fluency score. Daily reading confidence too.", "progression": "Wk1 marked chunks → Wk2 mark own → Wk3 no marks → Wk4 timed 40-sec prep.", "script": "Say: 'Breathe where I marked. That's it.' Don't reveal: breathing = fluency marks.", "track": "Pauses mid-chunk count; recording score."}, {"test": "PTE", "module": "Speaking", "name": "First-3 Last-3 (RS)", "mins": 10, "steps": "Hear sentence. Immediately say first 3 words + last 3 words. Then full repeat. 10 sentences.", "hidden": "Repeat Sentence memory anchor: ends hold middle.", "payoff": "RS: even long sentences partly scored, never blank.", "progression": "Wk1 short → Wk2 long → Wk3 fast → Wk4 exam set, one play.", "script": "Say: 'Just ends. Beginning and end.' Don't reveal: ends rescue memory.", "track": "Words repeated correctly %."}, {"test": "PTE", "module": "Speaking", "name": "Point and Describe", "mins": 8, "steps": "Describe Image: point finger at title, highest, lowest, trend while speaking template lines. 25 sec. 4 images.", "hidden": "Finger pointing keeps eyes + speech moving; template gives structure.", "payoff": "Describe Image: no silence, covers key points in time.", "progression": "Wk1 point only → Wk2 template → Wk3 charts/maps → Wk4 25-sec prep exam style.", "script": "Say: 'Point at it while talking.' Don't reveal: pointing prevents freezing.", "track": "Speaking seconds; key points covered."}, {"test": "PTE", "module": "Writing", "name": "One-Sentence Squeeze (SWT)", "mins": 10, "steps": "Read paragraph. Write ONE sentence, 5–75 words, using although/because/which. Count words. Daily.", "hidden": "Summarize Written Text: one sentence, main idea, grammar control.", "payoff": "SWT: format marks safe, no fragment/run-on loss.", "progression": "Wk1 short text → Wk2 longer → Wk3 10-min timer → Wk4 exam sets.", "script": "Say: 'One sentence. Only one.' Don't reveal: one sentence is the whole task.", "track": "Word count in range; grammar errors."}, {"test": "PTE", "module": "Writing", "name": "Skeleton Typing", "mins": 8, "steps": "Type essay skeleton from memory daily: intro line, firstly, however, in conclusion frames. Speed + accuracy. No full essay.", "hidden": "Automatic structure frees brain for ideas; typing speed matters.", "payoff": "Write Essay: starts instantly, finishes, organised.", "progression": "Wk1 skeleton copy → Wk2 from memory → Wk3 fill ideas → Wk4 full essay 20 min.", "script": "Say: 'Type same skeleton daily. Boring is good.' Don't reveal: boring = automatic.", "track": "Time to type skeleton; errors."}, {"test": "PTE", "module": "Writing", "name": "Spelling Dictation", "mins": 7, "steps": "Teacher dictates 15 academic words. Write, check, rewrite wrong ones 3×. Include -tion/-sion, double letters.", "hidden": "PTE spelling is scored in WFD/SWT/essay; small errors cost.", "payoff": "Every writing/listening task: fewer silent mark losses.", "progression": "Wk1 common → Wk2 academic → Wk3 tricky pairs → Wk4 words inside sentences.", "script": "Say: 'Spelling bee. Like school.' Don't reveal: spelling is hidden marks.", "track": "Correct /15."}, {"test": "Duolingo", "module": "Listening", "name": "Type the Chunk", "mins": 8, "steps": "Listen and Type: hear sentence, type in chunks of 3–4 words, replay max 3×. Check.", "hidden": "Short-term memory + spelling under time.", "payoff": "Listen-and-type tasks: catches small words, no panic.", "progression": "Wk1 short → Wk2 longer → Wk3 fewer replays → Wk4 exam speed.", "script": "Say: 'Type pieces, not whole sentence.' Don't reveal: chunks beat memory limit.", "track": "Exact words %."}, {"test": "Duolingo", "module": "Listening", "name": "Accent Switch", "mins": 8, "steps": "Same simple sentences in US/UK/Australian voices daily. Write what heard.", "hidden": "Duolingo uses varied accents; ear must not depend on one voice.", "payoff": "All listening: accent change in exam causes no shock.", "progression": "Wk1 clear accents → Wk2 faster → Wk3 background noise → Wk4 mixed test.", "script": "Say: 'Same words, new voice.' Don't reveal: accent-proofing.", "track": "Accuracy per accent."}, {"test": "Duolingo", "module": "Listening", "name": "Missing Word Bell", "mins": 7, "steps": "Read-along sentence with one word missing in audio. Student rings/says missing word instantly.", "hidden": "Active listening: brain compares heard vs expected.", "payoff": "Interactive listening: spots detail, answers follow-up correctly.", "progression": "Wk1 obvious words → Wk2 small words → Wk3 fast → Wk4 full interactive set.", "script": "Say: 'Shout the missing word.' Don't reveal: comparison is comprehension.", "track": "Missing words caught %."}, {"test": "Duolingo", "module": "Reading", "name": "Real or Fake Word", "mins": 6, "steps": "Word list: tick real English, cross fake (e.g. 'flumicate'). Say each aloud. 30 words.", "hidden": "Vocabulary recognition is core Duolingo score; fake words punish guessing.", "payoff": "Read-and-select: fast, confident, no trap picks.", "progression": "Wk1 easy → Wk2 similar spellings → Wk3 academic → Wk4 timed.", "script": "Say: 'Real or fake? Trust your eye.' Don't reveal: this is a scored task type.", "track": "Correct /30; fake picks."}, {"test": "Duolingo", "module": "Reading", "name": "Predict the Blank", "mins": 8, "steps": "Sentence with blank, no options shown first. Say word + reason (grammar/meaning). Then choose.", "hidden": "Interactive reading blanks test grammar + meaning together.", "payoff": "Complete-the-sentence: chooses by logic, not look.", "progression": "Wk1 predict → Wk2 grammar reason → Wk3 passage blanks → Wk4 timed.", "script": "Say: 'Guess before options.' Don't reveal: prediction prevents traps.", "track": "Prediction accuracy."}, {"test": "Duolingo", "module": "Reading", "name": "Title in 20 Seconds", "mins": 7, "steps": "Read passage 20 sec only. Give title + one-line main idea. Then read fully, check.", "hidden": "Gist speed for interactive reading questions that follow.", "payoff": "Reading comprehension: main idea locked before detail questions.", "progression": "Wk1 60 sec → Wk2 20 sec → Wk3 harder topics → Wk4 full set.", "script": "Say: 'Title only. No proper reading.' Don't reveal: gist first wins.", "track": "Main idea correct Y/N."}, {"test": "Duolingo", "module": "Speaking", "name": "Photo 20 Seconds", "mins": 7, "steps": "Look at photo 5 sec. Speak 20 sec: what, where, people, feeling, guess next. Daily new photo.", "hidden": "Describe-photo tasks need instant organised speech.", "payoff": "Speaking sample + photo tasks: fluent start, no silence. Daily-life describing too.", "progression": "Wk1 20 sec → Wk2 45 sec → Wk3 90 sec → Wk4 opinion + photo mix.", "script": "Say: 'Talk about photo. Simple.' Don't reveal: structure is scoring.", "track": "Seconds; points covered."}, {"test": "Duolingo", "module": "Speaking", "name": "Read-Aloud Rhythm", "mins": 6, "steps": "Read sentence aloud tapping table on stressed words. Record. Repeat smoother. 8 sentences.", "hidden": "Pronunciation + fluency scored; stress makes speech natural.", "payoff": "Read-aloud tasks + daily speaking clarity.", "progression": "Wk1 tapping → Wk2 no tap → Wk3 longer sentences → Wk4 one-take.", "script": "Say: 'Tap the strong words.' Don't reveal: rhythm is intelligibility.", "track": "Recording self-score 1–5; errors."}, {"test": "Duolingo", "module": "Speaking", "name": "Opinion Flip", "mins": 9, "steps": "State opinion 20 sec. Then argue opposite side 20 sec. Teacher picks topics.", "hidden": "Flexibility + ideas for speaking/writing prompts; no blank mind.", "payoff": "Speaking sample: develops answer, handles any prompt.", "progression": "Wk1 easy topics → Wk2 hard → Wk3 45 sec each → Wk4 exam prompt style.", "script": "Say: 'Now argue against yourself.' Don't reveal: flip builds idea bank.", "track": "Time both sides; linking words used."}, {"test": "Duolingo", "module": "Writing", "name": "50-Word Sprint", "mins": 8, "steps": "Write 50 words on prompt in 5 min. Count. No dictionary. Daily.", "hidden": "Duolingo writing rewards length + completion under time.", "payoff": "Writing sample: produces enough text, finishes.", "progression": "Wk1 50 words → Wk2 80 → Wk3 100+ → Wk4 exam timing.", "script": "Say: 'Fifty words. Go.' Don't reveal: length is part of score.", "track": "Word count; time."}, {"test": "Duolingo", "module": "Writing", "name": "Sentence Upgrade", "mins": 8, "steps": "Take simple sentence. Upgrade: better verb, adjective, linker, complex clause. 5 sentences.", "hidden": "Shows range: vocabulary + grammar variety in short writing.", "payoff": "Writing sample band rises with upgraded sentences.", "progression": "Wk1 adjectives → Wk2 linkers → Wk3 complex → Wk4 upgrade own essay.", "script": "Say: 'Make sentence richer.' Don't reveal: upgrades = score range.", "track": "Upgrades per sentence."}, {"test": "Duolingo", "module": "Writing", "name": "Caption to Paragraph", "mins": 7, "steps": "Photo: write caption 1 line, then expand to 5 sentences: what/where/who/feeling/opinion.", "hidden": "Builds writing from observation, same structure as speaking photo.", "payoff": "Interactive writing: organised, relevant, complete.", "progression": "Wk1 caption → Wk2 3 sentences → Wk3 5 sentences timed → Wk4 exam set.", "script": "Say: 'Caption first. Then grow it.' Don't reveal: caption is paragraph plan.", "track": "Sentences; relevance 1–5."}];
+const CLIPS = [{"test": "IELTS", "title": "Number Catcher 1", "accent": "British", "file": "audio/ielts-number-1.mp3", "task": "Write ONLY numbers, dates, prices, times and spellings. Nothing else.", "answer": "Course starts: Tuesday 14 March · runs 6 weeks\nSessions: 6:30–8:15 pm\nCost: £85 · students £60\nMembership card: 4729\nPhone: 020 7946 3185\nAddress: 23 Mill Road, SW14 7TQ\nArrive 15 minutes early on day one"}, {"test": "IELTS", "title": "Number Catcher 2", "accent": "Australian", "file": "audio/ielts-number-2.mp3", "task": "Write ONLY numbers, dates, prices, times and spellings. Nothing else.", "answer": "Book ready: Friday 21 June, after 10:30 am\nReference: BK58027\nLibrary hours: 9:00 am – 5:45 pm\nReplacement card: $12.50\nAddress: 118 George Street\nPhone: 02 9345 6712\nReading room: level 3, 40 seats\nComputers: booked 90 minutes at a time"}, {"test": "IELTS", "title": "Shadow the Signpost", "accent": "British", "file": "audio/ielts-signpost.mp3", "task": "Pause after each signpost word and say aloud what will come next, then play to check.", "answer": "Signposts: firstly · however · for example · in contrast · therefore · as a result · finally\nMain point: small design choices can change the temperature of a whole district."}, {"test": "IELTS", "title": "The One-Word Net", "accent": "Australian", "file": "audio/ielts-oneword.mp3", "task": "Listen once: write max 10 single words only. Listen again, add 5. Then retell the clip from your words.", "answer": "Key words: mangroves · salt · leaves · waves · storms · young fish · roots · cutting · erosion\nRetell point: protecting mangroves protects homes, food and income."}, {"test": "IELTS", "title": "Number Catcher 3", "accent": "New Zealand", "file": "audio/ielts-number-3.mp3", "task": "Write ONLY numbers, dates, prices, times and spellings. Nothing else.", "answer": "Monday 8 September · 4:30 pm\nCost: $95 · members $70\nReference: SW31846\nPhone: 09 475 2218\nAddress: 56 Beach Road\nParking: 60 cars"}, {"test": "IELTS", "title": "The One-Word Net", "accent": "British", "file": "audio/ielts-oneword-uk.mp3", "task": "Listen once: write max 10 single words only. Listen again, add 5. Then retell the clip from your words.", "answer": "Key words: bees · nectar · pollen · seeds · farmers · pesticides · flower strips · harvests"}, {"test": "IELTS", "title": "Shadow the Signpost", "accent": "American", "file": "audio/ielts-signpost-us.mp3", "task": "Pause after each signpost word and say aloud what will come next, then play to check.", "answer": "Signposts: firstly · however · for example · in contrast · therefore · as a result\nMain point: moderate exercise improves focus."}, {"test": "IELTS", "title": "Number Catcher 4", "accent": "Canadian", "file": "audio/ielts-number-4.mp3", "task": "Write ONLY numbers, dates, prices, times and spellings. Nothing else.", "answer": "Thursday 19 November · 11:15 am\nCost: $140\nAddress: 312 King Street, suite 4B\nPhone: 416 555 0197\n24 hours"}, {"test": "IELTS", "title": "Speaking Prompt", "accent": "British", "file": "audio/ielts-speaking-prompt.mp3", "task": "Listen to the prompt, take 1 minute to note ideas, then speak for 1–2 minutes without stopping. Record yourself if you can.", "answer": "Prompt: Describe a place you enjoy visiting.\nCover: where it is · how often you go there · what you do there · why you enjoy it."}, {"test": "PTE", "title": "Chunk Echo 1 (Write From Dictation)", "accent": "American", "file": "audio/pte-chunk-1.mp3", "task": "Hear each sentence, repeat it aloud in 3 chunks, then write it exactly. Check word by word.", "answer": "The library will close early on Friday evening.\nStudents must submit the assignment before midnight.\nThe new laboratory opens at the beginning of next month.\nPlease bring your identification card to the examination hall.\nThe professor postponed the lecture because of the weather."}, {"test": "PTE", "title": "Chunk Echo 2 (Write From Dictation)", "accent": "British", "file": "audio/pte-chunk-2.mp3", "task": "Hear each sentence, repeat it aloud in 3 chunks, then write it exactly. Check word by word.", "answer": "The museum offers free entry for children under twelve.\nOur train arrives at the central station at noon.\nThe report should include a summary of the main findings.\nShe decided to study medicine at the local university.\nThe committee approved the budget for the new building."}, {"test": "PTE", "title": "Keyword Net (Summarize Spoken Text)", "accent": "Australian", "file": "audio/pte-keyword.mp3", "task": "Listen once. Write only 8 keywords, then build 3 sentences from the keywords only.", "answer": "Keywords: sleep · brain · memories · long-term storage · mistakes · hunger hormones · fixed bedtime · dark room · no screens\nMain points: deep sleep organises memories into long-term storage; poor sleep means remembering less and more mistakes; sleep controls hunger hormones; advice is a fixed bedtime, a dark room and no bright screens before bed."}, {"test": "PTE", "title": "Last-Word Catch", "accent": "American", "file": "audio/pte-lastword.mp3", "task": "Listen and write the LAST word of every sentence. Stay alert to sentence endings.", "answer": "read · board · library · deadline · gate"}, {"test": "PTE", "title": "First-3 Last-3 (Repeat Sentence)", "accent": "British", "file": "audio/pte-repeat.mp3", "task": "Hear each sentence. Say the first 3 words + last 3 words, then repeat the full sentence.", "answer": "The lecture begins in ten minutes.\nPlease turn off your mobile phones during the exam.\nThe results will be published on the university website.\nYou can borrow up to six books at a time.\nThe workshop was cancelled because the speaker was ill."}, {"test": "Duolingo", "title": "Type the Chunk", "accent": "American", "file": "audio/duo-type-1.mp3", "task": "Listen and type each sentence in chunks of 3–4 words. Replay max 3 times per sentence.", "answer": "My sister works at a hospital near the river.\nWe usually have breakfast together on Sunday morning.\nThe weather is colder today than it was yesterday.\nPlease send me the photos when you get home."}, {"test": "Duolingo", "title": "Accent Switch — American", "accent": "American", "file": "audio/duo-accent-us.mp3", "task": "Same sentences, new voice. Write exactly what you hear, then try the British and Australian versions.", "answer": "The train station is next to the market.\nWe bought tickets for the morning train.\nThe journey takes about two hours."}, {"test": "Duolingo", "title": "Accent Switch — British", "accent": "British", "file": "audio/duo-accent-uk.mp3", "task": "Same sentences, new voice. Write exactly what you hear and compare with the American version.", "answer": "The train station is next to the market.\nWe bought tickets for the morning train.\nThe journey takes about two hours."}, {"test": "Duolingo", "title": "Accent Switch — Australian", "accent": "Australian", "file": "audio/duo-accent-au.mp3", "task": "Same sentences, new voice. Write exactly what you hear and compare with the other accents.", "answer": "The train station is next to the market.\nWe bought tickets for the morning train.\nThe journey takes about two hours."}, {"test": "Duolingo", "title": "Missing Word Bell", "accent": "American", "file": "audio/duo-missing.mp3", "task": "Listen and write each full sentence. Which word would you shout if it went missing?", "answer": "She put the keys on the kitchen table.\nThe children are playing in the garden.\nHe drinks coffee every morning before work.\nThe movie starts at seven thirty tonight."}, {"test": "Duolingo", "title": "Speaking Prompt", "accent": "American", "file": "audio/duo-speaking-prompt.mp3", "task": "Listen to the prompt, then speak for 1 minute without stopping. Record yourself if you can.", "answer": "Prompt: Talk about a skill you would like to learn.\nCover: what the skill is · why you want to learn it · how you will practise it."}];
+const TESTS = ["IELTS", "PTE", "Duolingo"];
+const MODULES = ["Listening", "Reading", "Speaking", "Writing"];
+const DOW = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
+const LS_KEY = "scorecraft-wax-on-wax-off-v1";
+
+function esc(s) {
+  return String(s == null ? "" : s)
+    .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+}
+
+/* ---------- state (localStorage) ---------- */
+function defaultState() {
+  return {
+    test: "IELTS", day: 1,
+    done: { IELTS: [], PTE: [], Duolingo: [] },
+    blocks: {},                       // "TEST-day-idx" -> true
+    notes: { IELTS: {}, PTE: {}, Duolingo: {} },
+    clip: { IELTS: 0, PTE: 0, Duolingo: 0 }
+  };
+}
+let state = defaultState();
+try {
+  const saved = JSON.parse(localStorage.getItem(LS_KEY) || "null");
+  if (saved && typeof saved === "object") state = Object.assign(defaultState(), saved);
+} catch (e) { /* fresh start */ }
+if (!TESTS.includes(state.test)) state.test = "IELTS";
+if (!(state.day >= 1 && state.day <= 30)) state.day = 1;
+let mode = "student";                 // always start in student mode
+let moduleFilter = "All";
+let testFilter = "All";
+let answerShown = false;
+
+function save() {
+  try { localStorage.setItem(LS_KEY, JSON.stringify(state)); } catch (e) {}
+}
+
+/* ---------- day plans ---------- */
+function drillsFor(test, module) {
+  return DRILLS.filter(d => d.test === test && d.module === module);
+}
+function isRevealDay(day) { return day % 7 === 0 || day === 30; }  // Sundays (7/14/21/28) + Day 30
+
+const PLANS = {};
+TESTS.forEach(test => {
+  const counters = { Listening: 0, Speaking: 0, Reading: 0, Writing: 0 };
+  PLANS[test] = {};
+  for (let day = 1; day <= 30; day++) {
+    if (isRevealDay(day)) {
+      const final = day === 30;
+      PLANS[test][day] = [
+        { kind: "Mock Test", mins: 20, title: final ? "Final Mock" : "Sunday Mock",
+          steps: "Timed mini-mock under exam conditions, " + test + " style. Listening played ONCE only — no pausing, no replay. Mark it straight after, while it is fresh.",
+          hidden: "This is where the week's 'pointless' drills quietly pay off. Watch for the exact questions the drills saved.",
+          payoff: "Student sees proof, not promises: numbers caught, signposts predicted, no blank speaking moments.",
+          track: "Mock score per module vs last Sunday; note which drill saved which marks." },
+        { kind: "Reveal Session", mins: 10, title: final ? "Final Reveal + Next Steps" : "The Reveal",
+          steps: "Teacher shows exactly where each drill saved marks in today's mock, then the week's tracking numbers. Student writes one line: 'The drill that helped most was…'",
+          hidden: "Naming the hidden skill AFTER the payoff is the whole method — it converts obedience into trust.",
+          payoff: "Student attacks next week's drills willingly, and can explain the method to family/friends (referrals).",
+          track: "Graph the 4 metrics: listening accuracy %, speaking seconds without pause, reading pairs found, writing errors." }
+      ];
+    } else {
+      const weekday = (day - 1) % 7;               // 0=Mon … 5=Sat
+      const rotateModule = weekday % 2 === 0 ? "Reading" : "Writing";  // Mon/Wed/Fri R, Tue/Thu/Sat W
+      PLANS[test][day] = ["Listening", "Speaking", rotateModule].map(module => {
+        const pool = drillsFor(test, module);
+        const drill = pool[counters[module] % pool.length];
+        counters[module]++;
+        return { kind: module, mins: 10, drill: drill };
+      });
+    }
+  }
+});
+
+/* ---------- timers (one running at a time) ---------- */
+let activeTimer = null;   // {id, remaining, interval, clockEl, btnEl}
+function fmt(sec) {
+  const m = Math.floor(sec / 60), s = sec % 60;
+  return String(m).padStart(2, "0") + ":" + String(s).padStart(2, "0");
+}
+function stopTimer() {
+  if (activeTimer) { clearInterval(activeTimer.interval); activeTimer = null; }
+}
+function wireTimer(root, id, mins) {
+  const clock = root.querySelector(".clock");
+  const startBtn = root.querySelector(".t-start");
+  const resetBtn = root.querySelector(".t-reset");
+  let remaining = mins * 60;
+  clock.textContent = fmt(remaining);
+  function render() { clock.textContent = fmt(Math.max(0, remaining)); }
+  startBtn.addEventListener("click", () => {
+    if (activeTimer && activeTimer.id === id) {           // pause
+      stopTimer();
+      clock.classList.remove("running");
+      startBtn.textContent = "Resume";
+      return;
+    }
+    stopTimer();                                          // stop any other timer
+    document.querySelectorAll(".clock.running").forEach(c => c.classList.remove("running"));
+    document.querySelectorAll(".t-start").forEach(b => { if (b !== startBtn) b.textContent = "Start"; });
+    clock.classList.remove("finished");
+    clock.classList.add("running");
+    startBtn.textContent = "Pause";
+    const interval = setInterval(() => {
+      remaining--;
+      render();
+      if (remaining <= 0) {
+        stopTimer();
+        clock.classList.remove("running");
+        clock.classList.add("finished");
+        clock.textContent = "Time!";
+        startBtn.textContent = "Start";
+        remaining = mins * 60;
+        if (navigator.vibrate) navigator.vibrate([200, 100, 200]);
+      }
+    }, 1000);
+    activeTimer = { id: id, interval: interval };
+  });
+  resetBtn.addEventListener("click", () => {
+    if (activeTimer && activeTimer.id === id) stopTimer();
+    remaining = mins * 60;
+    clock.classList.remove("running", "finished");
+    startBtn.textContent = "Start";
+    render();
+  });
+}
+
+/* ---------- rendering ---------- */
+const $ = id => document.getElementById(id);
+
+function teacherBox(fields) {
+  if (mode !== "teacher") {
+    return '<p class="locked">Why this drill? Trust the training — Sunday shows you.</p>';
+  }
+  let html = '<div class="teacher-box"><h4>Teacher only — the hidden skill</h4>';
+  if (fields.hidden) html += "<p><b>Hidden skill:</b> " + esc(fields.hidden) + "</p>";
+  if (fields.payoff) html += "<p><b>Exam payoff moment:</b> " + esc(fields.payoff) + "</p>";
+  if (fields.track) html += "<p><b>Track:</b> " + esc(fields.track) + "</p>";
+  if (fields.progression) html += "<p><b>Progression:</b> " + esc(fields.progression) + "</p>";
+  if (fields.script) html += "<p><b>Say / don't reveal:</b> " + esc(fields.script) + "</p>";
+  return html + "</div>";
+}
+
+function renderControls() {
+  document.querySelectorAll("#testSeg button").forEach(b =>
+    b.setAttribute("aria-pressed", String(b.dataset.test === state.test)));
+  document.querySelectorAll("#modeSeg button").forEach(b =>
+    b.setAttribute("aria-pressed", String(b.dataset.mode === mode)));
+  $("teacherNotes").hidden = mode !== "teacher";
+  $("drillsTeacherHint").textContent = mode === "teacher"
+    ? " Teacher mode: hidden skill, payoff and tracking are shown."
+    : " Hidden skills stay hidden until your Sunday reveal.";
+}
+
+function renderProgress() {
+  const done = state.done[state.test].length;
+  $("progressTitle").textContent = state.test + " — your 30 days";
+  $("progressCount").textContent = done + " / 30 days · " + Math.round(done / 30 * 100) + "%";
+  $("progressBar").style.width = (done / 30 * 100) + "%";
+  $("progressBarWrap").setAttribute("aria-valuenow", String(done));
+  $("progressMsg").textContent =
+    done === 0 ? "Day 1 is waiting. Wax on. " :
+    done === 30 ? "All 30 days done. The master is proud. " :
+    "Keep going — small reps, every day. ";
+}
+
+function renderGrid() {
+  const done = new Set(state.done[state.test]);
+  let html = "";
+  for (let day = 1; day <= 30; day++) {
+    const reveal = isRevealDay(day);
+    const cls = ["day", reveal ? "reveal" : "", done.has(day) ? "done" : "",
+                 day === state.day ? "selected" : ""].join(" ");
+    const kind = day === 30 ? "Final mock" : reveal ? "Mock+reveal" :
+                 ((day - 1) % 7) % 2 === 0 ? "Reading" : "Writing";
+    html += '<button type="button" class="' + cls + '" data-day="' + day + '" aria-label="Day ' + day +
+            (done.has(day) ? ", completed" : "") + '">' +
+            '<span class="dow">' + DOW[(day - 1) % 7] + '</span>' +
+            '<span class="num">' + day + '</span>' +
+            '<span class="kind">' + kind + "</span></button>";
+  }
+  $("dayGrid").innerHTML = html;
+  $("dayGrid").querySelectorAll(".day").forEach(btn =>
+    btn.addEventListener("click", () => {
+      state.day = Number(btn.dataset.day);
+      save(); renderAll();
+      document.getElementById("plan").scrollIntoView({ behavior: "smooth" });
+    }));
+}
+
+function renderPlan() {
+  stopTimer();
+  const day = state.day, test = state.test;
+  const blocks = PLANS[test][day];
+  const reveal = isRevealDay(day);
+  $("planSub").innerHTML = "<b>Day " + day + " · " + DOW[(day - 1) % 7] + " · " + esc(test) + "</b> — " +
+    (reveal ? "mock test first, then the reveal. This is the day the drills explain themselves."
+            : "Listening 10 + Speaking 10 + " + blocks[2].kind + " 10. Drill first, explanation later.");
+  const host = $("planCards");
+  host.innerHTML = "";
+  blocks.forEach((block, idx) => {
+    const d = block.drill;
+    const title = d ? d.name : block.title;
+    const steps = d ? d.steps : block.steps;
+    const key = test + "-" + day + "-" + idx;
+    const card = document.createElement("div");
+    card.className = "card" + (reveal ? " reveal-card" : "");
+    card.innerHTML =
+      '<div class="block-top"><div>' +
+        '<div class="chips"><span class="chip">' + esc(block.kind) + '</span>' +
+        '<span class="chip light">' + block.mins + " min</span>" +
+        (d ? '<span class="chip grey">drill card: ' + d.mins + " min</span>" : "") +
+        "</div>" +
+        '<h3 class="drill">' + esc(title) + "</h3></div></div>" +
+      '<p class="steps"><b>Do this:</b> ' + esc(steps) + "</p>" +
+      teacherBox(d || block) +
+      '<div class="timer"><span class="clock" aria-label="Countdown timer">' + fmt(block.mins * 60) + "</span>" +
+      '<button type="button" class="btn gold t-start">Start</button>' +
+      '<button type="button" class="btn ghost t-reset">Reset</button>' +
+      '<label class="done-toggle"><input type="checkbox" class="block-done"' +
+        (state.blocks[key] ? " checked" : "") + "> Done</label></div>";
+    host.appendChild(card);
+    wireTimer(card, key, block.mins);
+    card.querySelector(".block-done").addEventListener("change", ev => {
+      if (ev.target.checked) state.blocks[key] = true; else delete state.blocks[key];
+      save();
+    });
+  });
+  const notes = $("dayNotes");
+  notes.value = (state.notes[test] && state.notes[test][day]) || "";
+  const isDone = state.done[test].includes(day);
+  const btn = $("completeBtn");
+  btn.textContent = isDone ? "✓ Day " + day + " complete — tap to undo" : "Mark Day " + day + " complete";
+  btn.className = "btn big" + (isDone ? " complete" : " gold");
+}
+
+function renderDrills() {
+  const mf = $("moduleFilters"), tf = $("testFilters");
+  mf.innerHTML = ["All"].concat(MODULES).map(m =>
+    '<button type="button" class="fchip" data-module="' + m + '" aria-pressed="' +
+    String(moduleFilter === m) + '">' + (m === "All" ? "All modules" : m) + "</button>").join("");
+  tf.innerHTML = ["All"].concat(TESTS).map(t =>
+    '<button type="button" class="fchip" data-test="' + t + '" aria-pressed="' +
+    String(testFilter === t) + '">' + (t === "All" ? "All tests (36)" : t) + "</button>").join("");
+  mf.querySelectorAll("button").forEach(b => b.addEventListener("click", () => {
+    moduleFilter = b.dataset.module; renderDrills();
+  }));
+  tf.querySelectorAll("button").forEach(b => b.addEventListener("click", () => {
+    testFilter = b.dataset.test; renderDrills();
+  }));
+
+  let html = "", shown = 0;
+  TESTS.forEach(test => {
+    if (testFilter !== "All" && testFilter !== test) return;
+    MODULES.forEach(module => {
+      if (moduleFilter !== "All" && moduleFilter !== module) return;
+      const list = drillsFor(test, module);
+      html += '<h3 class="group-title">' + esc(test) + " — " + esc(module) + "</h3>";
+      list.forEach(d => {
+        shown++;
+        html += '<details class="drill"><summary><span>' + esc(d.name) + '</span>' +
+          '<span class="meta">' + d.mins + " min</span></summary>" +
+          '<div class="body"><p><b>Exact steps:</b> ' + esc(d.steps) + "</p>" +
+          teacherBox(d) + "</div></details>";
+      });
+    });
+  });
+  $("drillList").innerHTML = html ||
+    '<p class="sec-sub">No drills match that filter.</p>';
+}
+
+function clipsFor(test) { return CLIPS.filter(c => c.test === test); }
+function renderClip() {
+  const list = clipsFor(state.test);
+  const idx = ((state.clip[state.test] || 0) % list.length + list.length) % list.length;
+  state.clip[state.test] = idx;
+  const clip = list[idx];
+  $("clipTest").textContent = clip.test;
+  $("clipAccent").textContent = clip.accent + " accent";
+  $("clipTitle").textContent = clip.title;
+  $("clipTask").innerHTML = "<b>Do this:</b> " + esc(clip.task);
+  const player = $("clipPlayer");
+  player.pause();
+  player.src = clip.file;
+  $("clipCount").textContent = "Clip " + (idx + 1) + " of " + list.length + " · " + state.test;
+  $("clipAnswerText").textContent = clip.answer;
+  answerShown = false;
+  $("clipAnswer").hidden = true;
+  $("checkBtn").textContent = "Check answers";
+  $("checkBtn").setAttribute("aria-expanded", "false");
+}
+
+function renderAll() {
+  renderControls(); renderProgress(); renderGrid(); renderPlan(); renderDrills(); renderClip();
+}
+
+/* ---------- events ---------- */
+document.querySelectorAll("#testSeg button").forEach(b =>
+  b.addEventListener("click", () => {
+    state.test = b.dataset.test;
+    $("clipWrite").value = "";
+    save(); renderAll();
+  }));
+document.querySelectorAll("#modeSeg button").forEach(b =>
+  b.addEventListener("click", () => { mode = b.dataset.mode; renderAll(); }));
+
+$("dayNotes").addEventListener("input", ev => {
+  if (!state.notes[state.test]) state.notes[state.test] = {};
+  state.notes[state.test][state.day] = ev.target.value;
+  save();
+  $("savedMsg").textContent = "Saved ✓ (on this device)";
+});
+$("completeBtn").addEventListener("click", () => {
+  const list = state.done[state.test], day = state.day;
+  const at = list.indexOf(day);
+  if (at >= 0) {
+    list.splice(at, 1);
+  } else {
+    list.push(day);
+    PLANS[state.test][day].forEach((_, idx) => {
+      state.blocks[state.test + "-" + day + "-" + idx] = true;
+    });
+  }
+  save(); renderProgress(); renderGrid(); renderPlan();
+});
+$("resetBtn").addEventListener("click", () => {
+  if (!confirm("Reset all " + state.test + " progress and notes on this device?")) return;
+  state.done[state.test] = [];
+  state.notes[state.test] = {};
+  Object.keys(state.blocks).forEach(k => {
+    if (k.indexOf(state.test + "-") === 0) delete state.blocks[k];
+  });
+  save(); renderAll();
+});
+$("newClipBtn").addEventListener("click", () => {
+  const list = clipsFor(state.test);
+  state.clip[state.test] = ((state.clip[state.test] || 0) + 1) % list.length;
+  $("clipWrite").value = "";
+  save(); renderClip();
+  $("clipPlayer").play().catch(() => {});   // user gesture: try autoplay, ignore refusal
+});
+$("checkBtn").addEventListener("click", () => {
+  answerShown = !answerShown;
+  $("clipAnswer").hidden = !answerShown;
+  $("checkBtn").textContent = answerShown ? "Hide answers" : "Check answers";
+  $("checkBtn").setAttribute("aria-expanded", String(answerShown));
+});
+
+renderAll();
+</script>
+</body>
+</html>
