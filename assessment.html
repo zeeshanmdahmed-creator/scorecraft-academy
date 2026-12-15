@@ -4,9 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Free English Proficiency Assessment — ScoreCraft Academy, Hyderabad</title>
-<meta name="description" content="Take ScoreCraft Academy's free English proficiency assessment (regularly ₹499, now ₹0). 12–15 minutes: grammar, vocabulary, reading, writing and speaking. Get your estimated level and a personal review from our coaches on WhatsApp.">
+<meta name="description" content="Take ScoreCraft Academy's free English proficiency assessment. 12–15 minutes: grammar, vocabulary, reading, writing and speaking. Get your estimated level and a personal review from our coaches on WhatsApp.">
 <meta property="og:title" content="Free English Proficiency Assessment — ScoreCraft Academy">
-<meta property="og:description" content="Know your English level before you begin. ₹499 → ₹0 FREE. IELTS · PTE · Duolingo, Hyderabad, online + offline.">
+<meta property="og:description" content="Know your English level before you begin — free. IELTS · PTE · Duolingo, Hyderabad, online + offline.">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#07142e">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2307142e'/%3E%3Ctext x='32' y='44' font-family='Georgia' font-size='34' font-weight='bold' fill='%23f5b942' text-anchor='middle'%3ES%3C/text%3E%3C/svg%3E">
@@ -96,7 +96,7 @@ footer a{color:var(--gold2)}
 <span class="eyebrow">Free English Proficiency Assessment</span>
 <h1>Know your level <em>before</em> you begin.</h1>
 <p>Before you enrol in coaching — or pay for an IELTS, PTE or Duolingo exam — find out exactly where you stand. Grammar, vocabulary and reading are scored instantly; your writing and speaking self-check are reviewed personally by our coaches on WhatsApp.</p>
-<span class="pricebadge">Regular price <s>₹499</s> <span class="free">Today: ₹0 · 100% FREE</span></span>
+<span class="pricebadge"><span class="free">100% FREE</span> · No sign-up</span>
 </div></div>
 
 <main><div class="wrap">
@@ -195,7 +195,7 @@ function render(){
 
 function renderStart(){
   app.innerHTML=`
-  <span class="qlabel">12–15 minutes · No sign-up · ₹0</span>
+  <span class="qlabel">12–15 minutes · No sign-up · Free</span>
   <h2>Your first step towards your target score.</h2>
   <p class="lead">This is a real assessment, not a quiz with a sales pitch at the end. Answer honestly and without help — a true picture now is worth more than a flattering one. At the end you will see your estimated level, your strengths and weaknesses, and exactly what to improve.</p>
   <div class="chips"><span class="chip">Grammar · 10</span><span class="chip">Vocabulary · 8</span><span class="chip">Reading · 5</span><span class="chip">Writing · coach-reviewed</span><span class="chip">Speaking self-check</span></div>
@@ -325,10 +325,10 @@ const ADVICE={
 };
 function recommendation(lv){
   const t=S.target;
-  if(t==="IELTS")return{title:"IELTS · 30 days · ₹7,499",text:"Our 30-day IELTS course, online + offline in Hyderabad, in a small batch — all four modules, technique first, with personal writing and speaking feedback. Our IELTS Mastery app is ₹2,500 (not free); access is given after payment via WhatsApp."};
-  if(t==="PTE")return{title:"PTE Academic · 30 days · ₹7,499",text:"Our 30-day PTE course with Zeeshan, who scored 89/90 himself — every question type, the templates that actually work and timing systems. Small batch, online + offline in Hyderabad. Our PTE Mastery app is ₹2,500 (not free); access is given after payment via WhatsApp."};
-  if(t==="Duolingo")return{title:"Duolingo English Test · Fast-track · ₹4,000",text:"Our Duolingo fast-track — the adaptive format, the speaking and writing tasks most students underestimate, and a clear plan for your target score. Small batch, online + offline in Hyderabad."};
-  return{title:"Not sure which test? That is exactly what the free review is for.",text:"Send your report below and a coach will tell you honestly which test suits your level, your country and your deadline — IELTS or PTE in 30 days for ₹7,499, or Duolingo fast-track for ₹4,000. IELTS Mastery and PTE Mastery apps are ₹2,500 each (not free). No pressure to enrol."};
+  if(t==="IELTS")return{title:"IELTS · 30 days",text:"Our 30-day IELTS course, online + offline in Hyderabad, in a small batch — all four modules, technique first, with personal writing and speaking feedback. Ask us on WhatsApp for fees and IELTS Mastery app access details."};
+  if(t==="PTE")return{title:"PTE Academic · 30 days",text:"Our 30-day PTE course with Zeeshan, who scored 89/90 himself — every question type, the templates that actually work and timing systems. Small batch, online + offline in Hyderabad. Ask us on WhatsApp for fees and PTE Mastery app access details."};
+  if(t==="Duolingo")return{title:"Duolingo English Test · Fast-track",text:"Our Duolingo fast-track — the adaptive format, the speaking and writing tasks most students underestimate, and a clear plan for your target score. Small batch, online + offline in Hyderabad. Ask fees on WhatsApp."};
+  return{title:"Not sure which test? That is exactly what the free review is for.",text:"Send your report below and a coach will tell you honestly which test suits your level, your country and your deadline — IELTS or PTE in 30 days, or Duolingo fast-track. Ask us on WhatsApp for fees and mastery app access details. No pressure to enrol."};
 }
 
 function renderResult(){
@@ -369,14 +369,14 @@ function renderResult(){
   <h3 style="font-size:1.35rem;margin:.35rem 0 .4rem">${esc(reco.title)}</h3><p>${esc(reco.text)}</p></div>
   <div class="wa-box">
     <h3 style="font-size:1.45rem;margin-bottom:.5rem">Get your full report + writing feedback — FREE</h3>
-    <p>One tap sends your level, section scores and your writing to a coach on WhatsApp. A real coach — Zeeshan or Akil, not a bot — replies with personal feedback and a clear plan. The ₹499 assessment fee is waived; this review is ₹0, and there is no obligation to enrol.</p>
+    <p>One tap sends your level, section scores and your writing to a coach on WhatsApp. A real coach — Zeeshan or Akil, not a bot — replies with personal feedback and a clear plan. This review is free, and there is no obligation to enrol.</p>
     <div class="row">
       <a class="btn btn-wa" id="wa-z" target="_blank" rel="noopener">WhatsApp Zeeshan</a>
       <a class="btn btn-wa" id="wa-a" target="_blank" rel="noopener">WhatsApp Akil</a>
     </div>
     <p class="note" style="color:#93a3c2">Tip: add a 30-second voice note introducing yourself, and we can judge your speaking properly too.</p>
   </div>
-  <div class="row"><a class="btn btn-line" href="index.html">← See courses &amp; fees</a><span class="sp"></span>
+  <div class="row"><a class="btn btn-line" href="index.html">← See courses</a><span class="sp"></span>
   <button class="btn btn-line" id="again">Retake assessment</button></div>`;
 
   const writing=S.writing.length>900?S.writing.slice(0,900)+"… [trimmed — full text on my screen]":S.writing;
