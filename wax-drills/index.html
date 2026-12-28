@@ -180,6 +180,29 @@ footer .brand{color:var(--gold)}
   .done-toggle{margin-left:0}
   .card{padding:15px}
 }
+
+/* Premium wax upgrade */
+body{background:radial-gradient(900px 420px at 85% -80px,rgba(201,162,39,.28),transparent 60%),radial-gradient(700px 380px at -10% 240px,rgba(27,58,104,.16),transparent 60%),var(--cream)}
+header{position:relative;overflow:hidden;padding:44px 16px 34px}
+header:after{content:"WAX ON · WAX OFF";position:absolute;right:-8px;bottom:2px;font:800 64px Georgia;letter-spacing:.08em;color:rgba(227,197,101,.10);white-space:nowrap;pointer-events:none}
+.pill{background:rgba(255,255,255,.06);backdrop-filter:blur(6px)}
+.controls{background:rgba(10,25,49,.92);border-bottom:2px solid var(--gold);box-shadow:0 10px 30px rgba(10,25,49,.25)}
+.controls .ctl-label{color:var(--gold2)} nav.anchors a{color:#eef2fa} nav.anchors a:hover{background:rgba(227,197,101,.18);color:var(--gold2)}
+.card,.progress-card,details.drill{border-radius:18px;box-shadow:0 14px 34px rgba(10,25,49,.12);transition:transform .18s,box-shadow .18s}
+.card:hover,details.drill:hover{transform:translateY(-2px);box-shadow:0 20px 42px rgba(10,25,49,.16)}
+.day{border-radius:15px;transition:transform .15s,box-shadow .15s}.day:hover{transform:translateY(-2px);box-shadow:0 10px 22px rgba(10,25,49,.15)}
+.btn{box-shadow:0 8px 18px rgba(10,25,49,.18)} .btn:active{transform:scale(.97)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:14px}
+.stat{background:linear-gradient(160deg,var(--navy),var(--navy3));color:#fff;border:1px solid rgba(227,197,101,.5);border-radius:16px;padding:14px;text-align:center}
+.stat b{display:block;font-size:26px;color:var(--gold2);line-height:1.1}.stat span{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#d7deeb}
+.speedrow{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}
+.speedrow button{border:1.5px solid var(--navy);background:#fff;color:var(--navy);border-radius:999px;padding:6px 14px;font-weight:700}
+.speedrow button[aria-pressed="true"]{background:var(--navy);color:var(--gold2)}
+.searchbox{width:100%;padding:13px 16px;border:1.5px solid var(--line);border-radius:999px;font:inherit;margin-bottom:14px;background:#fff;box-shadow:var(--shadow)}
+#topBtn{position:fixed;right:16px;bottom:16px;z-index:30;border:0;border-radius:999px;padding:12px 18px;background:var(--gold);color:var(--navy);font-weight:800;box-shadow:0 14px 30px rgba(10,25,49,.3);display:none}
+@media(max-width:640px){.stats{grid-template-columns:repeat(2,1fr)}header:after{font-size:38px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
@@ -229,7 +252,7 @@ footer .brand{color:var(--gold)}
     <div class="bar" role="progressbar" aria-label="Days completed" aria-valuemin="0" aria-valuemax="30" id="progressBarWrap">
       <div id="progressBar"></div>
     </div>
-    <div class="progress-sub">
+    <div class="stats"><div class="stat"><b id="stDone">0/30</b><span>Days done</span></div><div class="stat"><b id="stNext">Day 1</b><span>Next up</span></div><div class="stat"><b>36</b><span>Drills</span></div><div class="stat"><b>60</b><span>Audio clips</span></div></div><div class="progress-sub">
       <span id="progressMsg"></span>
       <button type="button" class="linkbtn" id="resetBtn">Reset progress for this test</button>
     </div>
@@ -263,7 +286,7 @@ footer .brand{color:var(--gold)}
   <section id="drills">
     <h2>All <span class="gold">36 drills</span></h2>
     <p class="sec-sub">The full drill library — 12 per test, 3 per module. Tap a drill to open it.<span id="drillsTeacherHint"></span></p>
-    <div class="filters" id="moduleFilters" role="group" aria-label="Filter by module"></div>
+    <input class="searchbox" id="drillSearch" type="search" placeholder="Search drills — try numbers, repeat, spelling…" aria-label="Search drills"><div class="filters" id="moduleFilters" role="group" aria-label="Filter by module"></div>
     <div class="filters" id="testFilters" role="group" aria-label="Filter by test"></div>
     <div id="drillList"></div>
   </section>
@@ -275,7 +298,7 @@ footer .brand{color:var(--gold)}
       <div class="chips"><span class="chip" id="clipTest"></span><span class="chip light" id="clipAccent"></span></div>
       <h3 class="clip-title" id="clipTitle"></h3>
       <p class="steps" id="clipTask"></p>
-      <audio id="clipPlayer" controls preload="none"></audio>
+      <audio id="clipPlayer" controls preload="none"></audio><div class="speedrow" aria-label="Audio speed"><span class="ctl-label">Speed</span><button data-speed="0.85">0.85×</button><button data-speed="1" aria-pressed="true">1× exam</button><button data-speed="1.1">1.1× hard</button><button data-speed="1.25">1.25× beast</button><button id="loopBtn" aria-pressed="false">Loop</button><button id="replayBtn">↺ Replay</button></div>
       <label class="field" for="clipWrite">Write what you catch</label>
       <textarea id="clipWrite" rows="5" placeholder="Numbers, keywords, sentences — whatever the drill asks for…"></textarea>
       <div class="lab-row">
@@ -679,6 +702,19 @@ $("checkBtn").addEventListener("click", () => {
 });
 
 renderAll();
+</script>
+
+<script>
+(function(){var p=document.getElementById('clipPlayer');
+document.querySelectorAll('[data-speed]').forEach(function(b){b.onclick=function(){p.playbackRate=parseFloat(b.dataset.speed);document.querySelectorAll('[data-speed]').forEach(function(x){x.removeAttribute('aria-pressed')});b.setAttribute('aria-pressed','true')}});
+var lb=document.getElementById('loopBtn');lb.onclick=function(){p.loop=!p.loop;lb.setAttribute('aria-pressed',p.loop)};
+document.getElementById('replayBtn').onclick=function(){p.currentTime=0;p.play()};
+var s=document.getElementById('drillSearch');s.addEventListener('input',function(){var q=s.value.toLowerCase();document.querySelectorAll('details.drill').forEach(function(d){d.style.display=d.textContent.toLowerCase().includes(q)?'':'none'})});
+function stats(){var done=document.querySelectorAll('.day.done').length;document.getElementById('stDone').textContent=done+'/30';var nx=[...document.querySelectorAll('.day')].find(function(d){return !d.classList.contains('done')});document.getElementById('stNext').textContent=nx?('Day '+nx.dataset.day):'Done ✓'}
+new MutationObserver(stats).observe(document.getElementById('dayGrid'),{childList:true,subtree:true,attributes:true});stats();
+var t=document.createElement('button');t.id='topBtn';t.textContent='↑ Top';document.body.appendChild(t);
+addEventListener('scroll',function(){t.style.display=scrollY>700?'block':'none'});t.onclick=function(){scrollTo({top:0,behavior:'smooth'})};
+})();
 </script>
 </body>
 </html>
